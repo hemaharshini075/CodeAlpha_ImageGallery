@@ -1,0 +1,19 @@
+body {
+  background: linear-gradient(to right, #ffecd2, #fcb69f);
+  font-family: "Poppins", sans-serif;
+  text-align: center;
+}
+
+h1 {
+  color: #4b3832;
+  text-shadow: 2px 2px #f2e9e4;
+}
+
+.intro {
+  background-color: #fff8dc;
+  border: 2px solid #8b5e3c;
+  border-radius: 10px;
+  width: 70%;
+  margin: 30px auto;
+  padding: 20px;
+}
