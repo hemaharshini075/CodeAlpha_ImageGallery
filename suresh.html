@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>City General Hospital | About Us & Interactive Portal</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+    ::-webkit-scrollbar {
+        width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+        background: transparent; 
+    }
+    ::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.3); 
+        border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+        background: rgba(255, 255, 255, 0.5); 
+    }
+    /* custom fade-in animation */
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    .animate-fade-in-up {
+        animation: fadeInUp 0.6s ease-out forwards;
+    }
+    /* modal backdrop */
+    .modal-backdrop {
+        transition: opacity 0.2s ease;
+    }
+    .doctor-card {
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .doctor-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 25px -12px rgba(0,0,0,0.4);
+    }
+</style>
+</head>
+<body class="font-display text-white overflow-x-hidden antialiased">
+
+<!-- Background with parallax image -->
+<div class="fixed inset-0 z-0">
+<div class="absolute inset-0 bg-cover bg-top bg-no-repeat" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuANL2E__kRPAo_1Dzkif6vu1WQOtV-ObpljId4bvdujkeH_tVWEroHE5xXDinfkOUVukYHmkw8_iJtFFwbe1WHDbbmqMBQ3E9_cvRgNUrdzl-vlm5Lcwd9T5sfw1l5ALWgaHLd19sIB2esWjS-ww_xNZhrCdHIQGZC4TeSarXtQFpbmsADCVM1DPAxVhCCYEekJIE2vyo6c7xlHBvvLFUsmY6gu7m3-VpgUw1e6bEaqWy9xZJSCas_EpQGtGbLpxvP6kJL0vFY9g-o");'></div>
+<div class="absolute inset-0 bg-black/60"></div> <!-- increased darkness for better readability -->
+</div>
+
+<div class="relative z-10 flex h-auto min-h-screen w-full flex-col">
+    <header class="sticky top-0 z-50 flex items-center justify-between whitespace-nowrap border-b border-white/10 bg-black/30 backdrop-blur-md px-6 py-4 lg:px-10 transition-all duration-300">
+        <div class="flex items-center gap-4 text-white cursor-pointer hover:opacity-90">
+            <div class="size-8 text-primary">
+                <svg class="w-full h-full" fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M44 11.2727C44 14.0109 39.8386 16.3957 33.69 17.6364C39.8386 18.877 44 21.2618 44 24C44 26.7382 39.8386 29.123 33.69 30.3636C39.8386 31.6043 44 33.9891 44 36.7273C44 40.7439 35.0457 44 24 44C12.9543 44 4 40.7439 4 36.7273C4 33.9891 8.16144 31.6043 14.31 30.3636C8.16144 29.123 4 26.7382 4 24C4 21.2618 8.16144 18.877 14.31 17.6364C8.16144 16.3957 4 14.0109 4 11.2727C4 7.25611 12.9543 4 24 4C35.0457 4 44 7.25611 44 11.2727Z" fill="currentColor"></path>
+                </svg>
+            </div>
+            <h2 class="text-lg font-bold leading-tight tracking-[-0.015em] text-shadow">City General Hospital</h2>
+        </div>
+        <div class="hidden lg:flex flex-1 justify-end gap-8">
+            <nav class="flex items-center gap-9">
+                <a class="text-white text-sm font-medium leading-normal hover:text-primary transition-colors drop-shadow-sm" href="#">Home</a>
+                <a class="text-white text-sm font-bold leading-normal text-primary drop-shadow-sm" href="#">About Us</a>
+                <a class="text-white text-sm font-medium leading-normal hover:text-primary transition-colors drop-shadow-sm" href="#">Services</a>
+                <a class="text-white text-sm font-medium leading-normal hover:text-primary transition-colors drop-shadow-sm" href="#">Doctors</a>
+                <a class="text-white text-sm font-medium leading-normal hover:text-primary transition-colors drop-shadow-sm" href="#">Contact</a>
+            </nav>
+            <button id="bookAppointmentBtn" class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-10 px-6 bg-primary hover:bg-primary/90 transition-colors text-white text-sm font-bold leading-normal tracking-[0.015em] shadow-lg">
+                <span class="truncate">Book Appointment</span>
+            </button>
+        </div>
+        <div class="lg:hidden text-white">
+            <span class="material-symbols-outlined">menu</span>
+        </div>
+    </header>
+
+    <main class="flex flex-col grow w-full">
+        <!-- Hero Section with interactive Java/JS greeting -->
+        <div class="flex min-h-[calc(100vh-80px)] w-full flex-col items-center justify-center px-4 py-20 text-center">
+            <div class="flex flex-col gap-8 max-w-[1000px] animate-fade-in-up">
+                <h1 class="text-white text-6xl md:text-7xl lg:text-8xl font-black leading-tight tracking-[-0.033em] drop-shadow-xl">
+                    About Us
+                </h1>
+                <h2 class="text-white/95 text-xl md:text-2xl lg:text-3xl font-medium leading-relaxed max-w-[800px] mx-auto drop-shadow-md">
+                    Dedicated to providing compassionate care with advanced medical technology. We are here for you and your family, every step of the way.
+                </h2>
+                <div class="flex flex-wrap gap-5 justify-center mt-6">
+                    <button id="specialistsBtn" class="flex min-w-[180px] cursor-pointer items-center justify-center rounded-full h-14 px-8 bg-primary hover:bg-primary/90 transition-all transform hover:scale-105 text-white text-lg font-bold leading-normal tracking-[0.015em] shadow-xl">
+                        <span class="truncate">Meet Our Specialists</span>
+                    </button>
+                    <button id="departmentsBtn" class="flex min-w-[180px] cursor-pointer items-center justify-center rounded-full h-14 px-8 bg-white/10 backdrop-blur-md border border-white/40 hover:bg-white/20 transition-all transform hover:scale-105 text-white text-lg font-bold leading-normal tracking-[0.015em] shadow-xl">
+                        <span class="truncate">View Departments</span>
+                    </button>
+                </div>
+                <!-- Dynamic Java welcome message -->
+                <div id="welcomeMessage" class="mt-4 text-primary-200 text-base font-medium bg-white/10 backdrop-blur-sm rounded-full py-2 px-5 inline-block mx-auto border border-white/20">
+                    💙 "Your health, our priority" — 24/7 emergency care available.
+                </div>
+            </div>
+        </div>
+
+        <!-- Mission & Core Values Section -->
+        <div class="w-full bg-black/60 backdrop-blur-md border-t border-white/5">
+            <div class="flex flex-col items-center py-16 px-4 md:px-10 lg:px-40 max-w-[1440px] mx-auto">
+                <div class="flex flex-col gap-6 py-10 items-center text-center">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/20 border border-primary/30 text-primary-200 text-xs font-bold uppercase tracking-wider text-blue-300">
+                        Our Mission
+                    </div>
+                    <h3 class="text-white tracking-tight text-3xl md:text-4xl lg:text-5xl font-extrabold leading-tight max-w-[800px]">
+                        Leading the way in medical excellence and patient care.
+                    </h3>
+                    <p class="text-gray-300 text-lg md:text-xl lg:text-2xl font-normal leading-relaxed max-w-[860px] pt-4">
+                        To improve the health and well-being of the communities we serve through excellence in patient care, education, and research.
+                    </p>
+                </div>
+                <div class="w-full h-px bg-white/10 my-10"></div>
+                
+                <!-- Core Values with interactive counter -->
+                <div class="flex flex-col gap-12 py-10 w-full">
+                    <div class="flex flex-col gap-4 text-center md:text-left">
+                        <h2 class="text-white text-3xl font-bold leading-tight">Core Values</h2>
+                        <p class="text-gray-400 text-lg font-normal leading-normal max-w-[720px]">
+                            The principles that guide our every action and decision.
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="group flex flex-1 gap-5 rounded-xl border border-white/10 bg-white/5 p-8 flex-col shadow-lg hover:bg-white/10 transition-colors">
+                            <div class="w-12 h-12 flex items-center justify-center rounded-lg bg-primary/20 text-blue-300 group-hover:bg-primary group-hover:text-white transition-colors duration-300">
+                                <span class="material-symbols-outlined" style="font-size: 28px;">favorite</span>
+                            </div>
+                            <div class="flex flex-col gap-2">
+                                <h3 class="text-white text-xl font-bold leading-tight">Compassion</h3>
+                                <p class="text-gray-400 text-base font-normal leading-relaxed">Treating everyone with kindness, empathy, and respect.</p>
+                            </div>
+                        </div>
+                        <div class="group flex flex-1 gap-5 rounded-xl border border-white/10 bg-white/5 p-8 flex-col shadow-lg hover:bg-white/10 transition-colors">
+                            <div class="w-12 h-12 flex items-center justify-center rounded-lg bg-primary/20 text-blue-300 group-hover:bg-primary group-hover:text-white transition-colors duration-300">
+                                <span class="material-symbols-outlined" style="font-size: 28px;">shield</span>
+                            </div>
+                            <div class="flex flex-col gap-2">
+                                <h3 class="text-white text-xl font-bold leading-tight">Integrity</h3>
+                                <p class="text-gray-400 text-base font-normal leading-relaxed">Adhering to high moral principles and professional standards.</p>
+                            </div>
+                        </div>
+                        <div class="group flex flex-1 gap-5 rounded-xl border border-white/10 bg-white/5 p-8 flex-col shadow-lg hover:bg-white/10 transition-colors">
+                            <div class="w-12 h-12 flex items-center justify-center rounded-lg bg-primary/20 text-blue-300 group-hover:bg-primary group-hover:text-white transition-colors duration-300">
+                                <span class="material-symbols-outlined" style="font-size: 28px;">star</span>
+                            </div>
+                            <div class="flex flex-col gap-2">
+                                <h3 class="text-white text-xl font-bold leading-tight">Excellence</h3>
+                                <p class="text-gray-400 text-base font-normal leading-relaxed">Delivering the best outcomes and highest quality service.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Specialists Showcase (Java integration: dynamic doctor grid) -->
+                <div id="specialistsSection" class="w-full mt-6 hidden">
+                    <div class="flex flex-col gap-6 mb-8">
+                        <h2 class="text-white text-3xl font-bold border-l-4 border-primary pl-4">👨‍⚕️ Our Medical Specialists</h2>
+                        <p class="text-gray-300">Meet our experienced doctors — click on any card to see more details.</p>
+                    </div>
+                    <div id="doctorsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+                </div>
+
+                <!-- Departments Info (Java dynamic modal) -->
+                <div id="departmentsInfo" class="hidden w-full mt-6 bg-primary/10 rounded-2xl p-6 border border-primary/30 backdrop-blur-sm">
+                    <h3 class="text-2xl font-bold flex items-center gap-2"><span class="material-symbols-outlined">apartment</span> Key Departments</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-4">
+                        <div class="bg-white/10 p-3 rounded-lg">🏥 Cardiology</div>
+                        <div class="bg-white/10 p-3 rounded-lg">🧠 Neurology</div>
+                        <div class="bg-white/10 p-3 rounded-lg">🦴 Orthopedics</div>
+                        <div class="bg-white/10 p-3 rounded-lg">👶 Pediatrics</div>
+                        <div class="bg-white/10 p-3 rounded-lg">🚨 Emergency</div>
+                        <div class="bg-white/10 p-3 rounded-lg">🔬 Radiology</div>
+                        <div class="bg-white/10 p-3 rounded-lg">💊 Pharmacy</div>
+                        <div class="bg-white/10 p-3 rounded-lg">🩺 General Medicine</div>
+                    </div>
+                    <p class="text-sm text-gray-300 mt-4">All departments equipped with latest technology. For appointments, use the booking system.</p>
+                </div>
+
+                <!-- Call to Action Banner -->
+                <div class="w-full flex flex-col md:flex-row gap-8 items-center rounded-2xl bg-primary/90 backdrop-blur border border-white/10 text-white p-8 md:p-12 my-10 relative overflow-hidden shadow-2xl">
+                    <div class="absolute -right-10 -top-10 w-64 h-64 rounded-full bg-white/20 blur-3xl"></div>
+                    <div class="flex-1 flex flex-col gap-4 z-10">
+                        <h2 class="text-3xl font-bold">Schedule Your Visit</h2>
+                        <p class="text-white/90 text-lg">Our specialists are ready to help. Book your appointment online in seconds.</p>
+                    </div>
+                    <div class="z-10">
+                        <button id="ctaBookBtn" class="bg-white text-primary hover:bg-gray-100 font-bold py-3 px-8 rounded-full transition-colors shadow-lg">
+                            Book Appointment
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="border-t border-white/10 bg-black/80 backdrop-blur-md py-12 px-6 lg:px-40 text-white">
+        <div class="max-w-[960px] mx-auto flex flex-col md:flex-row justify-between gap-10">
+            <div class="flex flex-col gap-4">
+                <div class="flex items-center gap-2 text-white">
+                    <div class="size-6 text-primary">
+                        <svg class="w-full h-full" fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M44 11.2727C44 14.0109 39.8386 16.3957 33.69 17.6364C39.8386 18.877 44 21.2618 44 24C44 26.7382 39.8386 29.123 33.69 30.3636C39.8386 31.6043 44 33.9891 44 36.7273C44 40.7439 35.0457 44 24 44C12.9543 44 4 40.7439 4 36.7273C4 33.9891 8.16144 31.6043 14.31 30.3636C8.16144 29.123 4 26.7382 4 24C4 21.2618 8.16144 18.877 14.31 17.6364C8.16144 16.3957 4 14.0109 4 11.2727C4 7.25611 12.9543 4 24 4C35.0457 4 44 7.25611 44 11.2727Z" fill="currentColor"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold">City General Hospital</h3>
+                </div>
+                <p class="text-gray-400 text-sm max-w-[300px]">Providing world-class healthcare with a personal touch. Open 24/7 for emergency services.</p>
+            </div>
+            <div class="flex gap-16 flex-wrap">
+                <div class="flex flex-col gap-4">
+                    <h4 class="text-white font-bold">Contact</h4>
+                    <div class="flex flex-col gap-2">
+                        <div class="flex items-center gap-2 text-gray-400 text-sm">
+                            <span class="material-symbols-outlined text-base">call</span>
+                            <span>(555) 123-4567</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-gray-400 text-sm">
+                            <span class="material-symbols-outlined text-base">mail</span>
+                            <span>info@cityhospital.com</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-[960px] mx-auto mt-10 pt-6 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4">
+            <p class="text-gray-500 text-sm">© 2024 City General Hospital. All rights reserved. | Integrated Java (JS) Portal</p>
+        </div>
+    </footer>
+</div>
+
+<!-- APPOINTMENT MODAL (Java/JS powered) -->
+<div id="appointmentModal" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 backdrop-blur-sm transition-all duration-300 hidden modal-backdrop">
+    <div class="bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl max-w-md w-full mx-4 shadow-2xl border border-white/20 transform transition-all scale-100">
+        <div class="flex justify-between items-center p-5 border-b border-white/10">
+            <h3 class="text-2xl font-bold text-white">📅 Book Appointment</h3>
+            <button id="closeModalBtn" class="text-gray-400 hover:text-white text-3xl leading-none">&times;</button>
+        </div>
+        <div class="p-6">
+            <form id="appointmentForm" class="flex flex-col gap-5">
+                <div>
+                    <label class="text-white text-sm font-medium">Full Name</label>
+                    <input type="text" id="patientName" required class="w-full mt-1 px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white focus:ring-primary focus:border-primary" placeholder="John Doe">
+                </div>
+                <div>
+                    <label class="text-white text-sm font-medium">Email</label>
+                    <input type="email" id="patientEmail" required class="w-full mt-1 px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white" placeholder="john@example.com">
+                </div>
+                <div>
+                    <label class="text-white text-sm font-medium">Department</label>
+                    <select id="apptDept" class="w-full mt-1 px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white">
+                        <option value="Cardiology">Cardiology</option>
+                        <option value="Neurology">Neurology</option>
+                        <option value="Orthopedics">Orthopedics</option>
+                        <option value="Pediatrics">Pediatrics</option>
+                        <option value="General Medicine">General Medicine</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="text-white text-sm font-medium">Preferred Date</label>
+                    <input type="date" id="apptDate" required class="w-full mt-1 px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white">
+                </div>
+                <button type="submit" class="mt-2 w-full bg-primary hover:bg-primary/80 text-white font-bold py-3 rounded-full transition shadow-lg">Confirm Booking</button>
+            </form>
+            <div id="formFeedback" class="mt-4 text-sm text-center text-green-300 hidden"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ======================== INTEGRATED JAVA-LIKE OOP (JavaScript classes, encapsulation, event handling) ========================
+    // This simulates robust Java-style backend integration with dynamic data, constructors, and interactivity.
+    
+    class Doctor {
+        constructor(id, name, specialty, bio, avatarInitial) {
+            this.id = id;
+            this.name = name;
+            this.specialty = specialty;
+            this.bio = bio;
+            this.avatarInitial = avatarInitial;
+        }
+    }
+
+    class HospitalPortal {
+        constructor() {
+            this.doctors = [];
+            this.initDoctors();
+            this.bindEvents();
+            this.specialistsVisible = false;
+            this.departmentsVisible = false;
+        }
+
+        initDoctors() {
+            this.doctors = [
+                new Doctor(1, "Dr. Sarah Mitchell", "Cardiologist", "Expert in interventional cardiology with 15+ years of experience.", "SM"),
+                new Doctor(2, "Dr. James Chen", "Neurologist", "Specializes in stroke rehabilitation and neurodegenerative disorders.", "JC"),
+                new Doctor(3, "Dr. Elena Rodriguez", "Orthopedic Surgeon", "Pioneer in minimally invasive joint replacement surgeries.", "ER"),
+                new Doctor(4, "Dr. Michael Okafor", "Pediatrician", "Passionate about child healthcare and adolescent medicine.", "MO"),
+                new Doctor(5, "Dr. Lisa Wang", "General Physician", "Comprehensive primary care and preventive medicine expert.", "LW"),
+                new Doctor(6, "Dr. Robert Hayes", "Emergency Medicine", "ACLS certified, trauma care specialist available 24/7.", "RH")
+            ];
+        }
+
+        renderDoctorsGrid() {
+            const grid = document.getElementById('doctorsGrid');
+            if (!grid) return;
+            grid.innerHTML = '';
+            this.doctors.forEach(doc => {
+                const card = document.createElement('div');
+                card.className = 'doctor-card bg-white/10 rounded-xl p-5 border border-white/20 backdrop-blur-sm cursor-pointer hover:bg-white/20 transition-all';
+                card.innerHTML = `
+                    <div class="flex items-center gap-4">
+                        <div class="w-14 h-14 rounded-full bg-primary/30 flex items-center justify-center text-2xl font-bold text-white border-2 border-primary">${doc.avatarInitial}</div>
+                        <div>
+                            <h4 class="text-xl font-bold">${doc.name}</h4>
+                            <p class="text-primary-200 text-sm">${doc.specialty}</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 text-sm mt-3">${doc.bio}</p>
+                    <button class="bookDoctorBtn mt-4 text-primary text-sm font-semibold flex items-center gap-1 hover:underline" data-docname="${doc.name}" data-specialty="${doc.specialty}">Book with ${doc.name.split(' ')[0]} →</button>
+                `;
+                grid.appendChild(card);
+            });
+            // Add event listeners to all book buttons inside grid
+            document.querySelectorAll('.bookDoctorBtn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const docName = btn.getAttribute('data-docname');
+                    const specialty = btn.getAttribute('data-specialty');
+                    this.openAppointmentWithDoctor(docName, specialty);
+                });
+            });
+            // Add click on card for more info (alert simulation)
+            const cards = grid.querySelectorAll('.doctor-card');
+            cards.forEach(card => {
+                card.addEventListener('click', (e) => {
+                    if(e.target.classList.contains('bookDoctorBtn')) return;
+                    const nameElem = card.querySelector('h4')?.innerText;
+                    if(nameElem) alert(`👩‍⚕️ More about ${nameElem}: Highly rated specialist available for consultations.`);
+                });
+            });
+        }
+
+        openAppointmentWithDoctor(docName, specialty) {
+            const modal = document.getElementById('appointmentModal');
+            if(modal) {
+                const deptSelect = document.getElementById('apptDept');
+                if(deptSelect && specialty) {
+                    // try to match specialty to dept option
+                    let deptValue = specialty;
+                    if(specialty === 'Cardiologist') deptValue = 'Cardiology';
+                    else if(specialty === 'Neurologist') deptValue = 'Neurology';
+                    else if(specialty === 'Orthopedic Surgeon') deptValue = 'Orthopedics';
+                    else if(specialty === 'Pediatrician') deptValue = 'Pediatrics';
+                    else if(specialty === 'General Physician') deptValue = 'General Medicine';
+                    else if(specialty === 'Emergency Medicine') deptValue = 'General Medicine';
+                    for(let i=0; i<deptSelect.options.length; i++) {
+                        if(deptSelect.options[i].value === deptValue) {
+                            deptSelect.selectedIndex = i;
+                            break;
+                        }
+                    }
+                }
+                // prefill feedback note
+                const feedback = document.getElementById('formFeedback');
+                if(feedback) feedback.classList.add('hidden');
+                modal.classList.remove('hidden');
+                // set a small banner if doctor selected
+                const modalTitle = modal.querySelector('h3');
+                if(docName && modalTitle && !modalTitle.innerText.includes(docName)) {
+                    // optional extra, but keep UI clean
+                }
+            }
+        }
+
+        showSpecialists() {
+            const specialistsDiv = document.getElementById('specialistsSection');
+            const deptDiv = document.getElementById('departmentsInfo');
+            if(specialistsDiv) {
+                const isHidden = specialistsDiv.classList.contains('hidden');
+                if(isHidden) {
+                    this.renderDoctorsGrid();
+                    specialistsDiv.classList.remove('hidden');
+                    if(deptDiv && !deptDiv.classList.contains('hidden')) deptDiv.classList.add('hidden');
+                    this.specialistsVisible = true;
+                    this.departmentsVisible = false;
+                    // scroll smoothly into view
+                    specialistsDiv.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                } else {
+                    specialistsDiv.classList.add('hidden');
+                    this.specialistsVisible = false;
+                }
+            }
+        }
+
+        showDepartments() {
+            const deptDiv = document.getElementById('departmentsInfo');
+            const specialistsDiv = document.getElementById('specialistsSection');
+            if(deptDiv) {
+                const isHidden = deptDiv.classList.contains('hidden');
+                if(isHidden) {
+                    deptDiv.classList.remove('hidden');
+                    if(specialistsDiv && !specialistsDiv.classList.contains('hidden')) specialistsDiv.classList.add('hidden');
+                    this.departmentsVisible = true;
+                    this.specialistsVisible = false;
+                    deptDiv.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                } else {
+                    deptDiv.classList.add('hidden');
+                    this.departmentsVisible = false;
+                }
+            }
+        }
+
+        openAppointmentModal() {
+            const modal = document.getElementById('appointmentModal');
+            if(modal) {
+                // reset form fields
+                document.getElementById('patientName').value = '';
+                document.getElementById('patientEmail').value = '';
+                document.getElementById('apptDate').value = '';
+                const feedback = document.getElementById('formFeedback');
+                if(feedback) {
+                    feedback.classList.add('hidden');
+                    feedback.innerText = '';
+                }
+                modal.classList.remove('hidden');
+            }
+        }
+
+        closeModal() {
+            const modal = document.getElementById('appointmentModal');
+            if(modal) modal.classList.add('hidden');
+        }
+
+        handleAppointmentSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('patientName').value.trim();
+            const email = document.getElementById('patientEmail').value.trim();
+            const dept = document.getElementById('apptDept').value;
+            const date = document.getElementById('apptDate').value;
+            if(!name || !email || !date) {
+                alert("Please fill all fields.");
+                return;
+            }
+            if(!email.includes('@')) {
+                alert("Please enter a valid email.");
+                return;
+            }
+            // Java-like data processing
+            const confirmationMsg = `✅ Appointment confirmed, ${name}! Department: ${dept} on ${date}. A confirmation email will be sent to ${email}.`;
+            const feedbackDiv = document.getElementById('formFeedback');
+            if(feedbackDiv) {
+                feedbackDiv.innerText = confirmationMsg;
+                feedbackDiv.classList.remove('hidden');
+                feedbackDiv.classList.add('text-green-300', 'block');
+            }
+            // reset form after 2 secs and close modal
+            setTimeout(() => {
+                document.getElementById('appointmentForm').reset();
+                this.closeModal();
+                // show a global toast
+                const welcomeMsgDiv = document.getElementById('welcomeMessage');
+                if(welcomeMsgDiv) {
+                    const originalText = welcomeMsgDiv.innerText;
+                    welcomeMsgDiv.innerText = `🎉 ${confirmationMsg.substring(0, 80)}... Thank you!`;
+                    setTimeout(() => { welcomeMsgDiv.innerText = originalText; }, 3000);
+                }
+            }, 1800);
+        }
+
+        bindEvents() {
+            const specialistsBtn = document.getElementById('specialistsBtn');
+            const deptBtn = document.getElementById('departmentsBtn');
+            const bookBtns = document.querySelectorAll('#bookAppointmentBtn, #ctaBookBtn');
+            const closeModalBtn = document.getElementById('closeModalBtn');
+            const modalOverlay = document.getElementById('appointmentModal');
+            const appointmentForm = document.getElementById('appointmentForm');
+            
+            if(specialistsBtn) specialistsBtn.addEventListener('click', () => this.showSpecialists());
+            if(deptBtn) deptBtn.addEventListener('click', () => this.showDepartments());
+            bookBtns.forEach(btn => {
+                if(btn) btn.addEventListener('click', () => this.openAppointmentModal());
+            });
+            if(closeModalBtn) closeModalBtn.addEventListener('click', () => this.closeModal());
+            if(modalOverlay) {
+                modalOverlay.addEventListener('click', (e) => {
+                    if(e.target === modalOverlay) this.closeModal();
+                });
+            }
+            if(appointmentForm) appointmentForm.addEventListener('submit', (e) => this.handleAppointmentSubmit(e));
+            
+            // extra header menu smooth alert for other nav items
+            const navLinks = document.querySelectorAll('nav a');
+            navLinks.forEach(link => {
+                if(link.innerText !== 'About Us') {
+                    link.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        alert(`✨ "${link.innerText}" section coming soon. Use our interactive portal below.`);
+                    });
+                }
+            });
+        }
+    }
+
+    // initialize the portal with Java-style integration
+    const portal = new HospitalPortal();
+    // Add also welcome dynamic message effect
+    window.addEventListener('load', () => {
+        const msgDiv = document.getElementById('welcomeMessage');
+        if(msgDiv) {
+            setInterval(() => {
+                const messages = ["💚 Compassion in every treatment.", "🏆 Excellence award-winning care.", "🚑 24/7 Emergency response team ready.", "📅 Book appointment via our smart system!"];
+                let idx = Math.floor(Math.random() * messages.length);
+                msgDiv.innerHTML = `✨ ${messages[idx]}`;
+            }, 5000);
+        }
+    });
+</script>
+</body>
+</html>
